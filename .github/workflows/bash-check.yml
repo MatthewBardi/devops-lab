@@ -1,0 +1,22 @@
+name: Bash CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  bash-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Check Bash syntax
+        run: bash -n health-check.sh
+
+      - name: Run ShellCheck
+        run: shellcheck health-check.sh
